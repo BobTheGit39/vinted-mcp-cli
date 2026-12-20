@@ -345,6 +345,7 @@ Standard `HTTPS_PROXY` / `HTTP_PROXY` env vars are also respected.
 | `VINTED_CACHE_TTL_MS` | Cache TTL in ms (default `60000`) |
 | `VINTED_RATE_LIMIT_PER_SEC` | Requests per second per country (default `3`) |
 | `VINTED_RATE_LIMIT_BURST` | Token bucket burst size (default `6`) |
+| `VINTED_USER_AGENT` | User-Agent sent on every request, including browser mode (default: desktop Chrome on macOS). Must be a single line. |
 | `VINTED_BROWSER` | Set to `1` to use stealth browser for item detail (at most 2 browsers run at once) |
 | `VINTED_MCP_TRANSPORT` | `http` to serve MCP over HTTP instead of stdio |
 | `VINTED_MCP_TOKEN` | Bearer token required by the HTTP transport (mandatory for non-loopback hosts) |

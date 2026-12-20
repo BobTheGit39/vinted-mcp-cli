@@ -2,10 +2,7 @@ import { ProxyAgent, Agent, type Dispatcher, fetch as undiciFetch } from 'undici
 import { DOMAIN, type Country } from './types.js';
 import { TtlCache } from './cache.js';
 import { TokenBucket } from './rate-limit.js';
-
-const UA =
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 ' +
-  '(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
+import { getUserAgent } from './user-agent.js';
 
 interface SessionEntry {
   cookie: string;
@@ -72,7 +69,7 @@ export class VintedClient {
       dispatcher: this.dispatcher,
       signal: AbortSignal.timeout(this.timeoutMs),
       headers: {
-        'User-Agent': UA,
+        'User-Agent': getUserAgent(),
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
         'Accept-Language': 'en-US,en;q=0.9',
         'Sec-Fetch-Dest': 'document',
@@ -140,7 +137,7 @@ export class VintedClient {
       dispatcher: this.dispatcher,
       signal: AbortSignal.timeout(this.timeoutMs),
       headers: {
-        'User-Agent': UA,
+        'User-Agent': getUserAgent(),
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
         'Accept-Language': 'en-US,en;q=0.9',
         'Sec-Fetch-Dest': 'document',
@@ -213,7 +210,7 @@ export class VintedClient {
         signal: AbortSignal.timeout(this.timeoutMs),
         headers: kind === 'json'
           ? {
-              'User-Agent': UA,
+              'User-Agent': getUserAgent(),
               'Accept': 'application/json, text/plain, */*',
               'Accept-Language': 'en-US,en;q=0.9',
               'Referer': `https://${domain}/`,
@@ -224,7 +221,7 @@ export class VintedClient {
               'Sec-Fetch-Site': 'same-origin',
             }
           : {
-              'User-Agent': UA,
+              'User-Agent': getUserAgent(),
               'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
               'Accept-Language': 'en-US,en;q=0.9',
               'Referer': `https://${domain}/`,

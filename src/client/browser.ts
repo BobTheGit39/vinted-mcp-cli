@@ -1,8 +1,5 @@
 import { DOMAIN, type Country } from './types.js';
-
-const UA =
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 ' +
-  '(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
+import { getUserAgent } from './user-agent.js';
 
 export interface BrowserOptions {
   headless?: boolean;
@@ -69,7 +66,7 @@ async function launchAndFetch(itemId: number, country: Country, opts: BrowserOpt
   const browser = await chromium.launch({ headless: opts.headless ?? true, proxy });
   try {
     const ctx = await browser.newContext({
-      userAgent: UA,
+      userAgent: getUserAgent(),
       locale: 'en-US',
       viewport: { width: 1280, height: 800 },
     });
